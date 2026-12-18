@@ -142,6 +142,46 @@ def test_queue_parsing(manager, q_str, header):
     )
 
 
+def test_queue_parsing_skips_unparseable_array_job(
+    caplog, assert_message_was_logged
+):
+    """Skip an array job range while still parsing subsequent jobs."""
+    q_str = (
+        "          JOBID       PARTITION NAME ST TIME NO "
+        "NODELIST(REASON) START_TIME\n"
+        "20244034_[493-5        standard calcratings_wind_fixed-hrrr "
+        "PD 0:00 1 (Priority) 2026-12-09T08:41:55\n"
+        "   20244034_421        standard calcratings_wind_fixed-hrrr "
+        "R 23:53:54 1 x1005c3s0b1n0 2026-12-07T09:56:18\n"
+        "   20244034_422        standard calcratings_wind_fixed-hrrr "
+        "R 23:53:54 1 x1005c4s3b0n0 2026-12-07T09:56:18\n"
+        "   20244034_423        standard calcratings_wind_fixed-hrrr "
+        "R 23:53:54 1 x1005c4s3b1n0 2026-12-07T09:56:18"
+    )
+    caplog.set_level("DEBUG", logger="gaps.hpc")
+
+    queue_dict = SLURM.parse_queue_str(q_str)
+
+    expected_jobs = (
+        (20244034421, "20244034_421", "x1005c3s0b1n0"),
+        (20244034422, "20244034_422", "x1005c4s3b0n0"),
+        (20244034423, "20244034_423", "x1005c4s3b1n0"),
+    )
+    assert len(queue_dict) == len(expected_jobs)
+    for job_id, raw_id, node in expected_jobs:
+        assert queue_dict[job_id] == {
+            "JOBID": raw_id,
+            "PARTITION": "standard",
+            "NAME": "calcratings_wind_fixed-hrrr",
+            "ST": "R",
+            "TIME": "23:53:54",
+            "NO": "1",
+            "NODELIST(REASON)": node,
+            "START_TIME": "2026-12-07T09:56:18",
+        }
+    assert_message_was_logged("Could not parse 20244034_[493-5", "DEBUG")
+
+
 @pytest.mark.parametrize(
     ("manager", "q_str"),
     [(PBS, Q_STAT), (SLURM, SQUEUE_RAW)],
