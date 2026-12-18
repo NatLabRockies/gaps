@@ -1,3 +1,4 @@
+# ruff: file-ignore[non-camel-case-class-name]
 """Custom Warning for GAPs"""
 
 import logging
@@ -5,7 +6,6 @@ import logging
 logger = logging.getLogger("gaps")
 
 
-# ruff:ignore[non-camel-case-class-name]
 class gapsWarning(UserWarning):
     """Generic gaps Warning"""
 
@@ -16,16 +16,13 @@ class gapsWarning(UserWarning):
             logger.warning(str(args[0]), stacklevel=2)
 
 
-# ruff:ignore[non-camel-case-class-name]
 class gapsCollectionWarning(gapsWarning):
     """gaps Collection waring"""
 
 
-# ruff:ignore[non-camel-case-class-name]
 class gapsHPCWarning(gapsWarning):
     """gaps HPC warning"""
 
 
-# ruff:ignore[non-camel-case-class-name]
 class gapsDeprecationWarning(gapsWarning, DeprecationWarning):
     """gaps deprecation warning"""
