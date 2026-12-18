@@ -86,7 +86,10 @@ class HpcJobManager(ABC):
                 job_id = int(job[header.index(cls.COLUMN_HEADERS.ID)])
                 queue_dict[job_id] = dict(zip(header, job, strict=False))
             except ValueError:
-                msg = f"Could not parse {job[header.index(cls.COLUMN_HEADERS.ID)]}"
+                msg = (
+                    "Could not parse "
+                    f"{job[header.index(cls.COLUMN_HEADERS.ID)]}"
+                )
                 logger.debug(msg)
 
         return queue_dict
@@ -299,19 +302,19 @@ class HpcJobManager(ABC):
 
     @property
     @abstractmethod
-    def COLUMN_HEADERS(self):  # ruff:ignore[invalid-function-name]
+    def COLUMN_HEADERS(self):  # ruff:ignore[non-lowercase-function-name]
         """`namedtuple`: Column header names"""
         raise NotImplementedError
 
     @property
     @abstractmethod
-    def COMMANDS(self):  # ruff:ignore[invalid-function-name]
+    def COMMANDS(self):  # ruff:ignore[non-lowercase-function-name]
         """`namedtuple`: Command names"""
         raise NotImplementedError
 
     @property
     @abstractmethod
-    def Q_SUBMITTED_STATUS(self):  # ruff:ignore[invalid-function-name]
+    def Q_SUBMITTED_STATUS(self):  # ruff:ignore[non-lowercase-function-name]
         """str: String representing the submitted status for manager"""
         raise NotImplementedError
 
@@ -350,7 +353,7 @@ class PBS(HpcJobManager):
         """Check whether the job is submitted/running"""
         return self.check_status_using_job_name(name) in {"Q", "R"}
 
-    # ruff:ignore[no-self-use, too-many-arguments, too-many-positional-arguments]
+    # ruff:ignore[unused-self, too-many-parameters, too-many-positional-parameters]
     def make_script_str(
         self,
         name,
@@ -488,7 +491,7 @@ class SLURM(HpcJobManager):
         """Check whether the job is submitted/running"""
         return self.check_status_using_job_name(name) is not None
 
-    # ruff:ignore[no-self-use, too-many-arguments, too-many-positional-arguments]
+    # ruff:ignore[unused-self, too-many-parameters, too-many-positional-parameters]
     def make_script_str(
         self,
         name,

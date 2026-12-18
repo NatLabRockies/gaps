@@ -794,7 +794,7 @@ def _as_functions(functions):
     """Yield from input, converting all classes to their __init__"""
     for func in functions:
         if isclass(func):
-            func = func.__init__  # ruff:ignore[redefined-loop-name]
+            func = func.__init__  # ruff:ignore[redefined-for-or-with-target]
         yield func
 
 
@@ -820,12 +820,14 @@ def _format_lines(lines):
         if _line_needs_newline(line):
             current_line = " ".join(current_line)
             if current_line:
-                line = f"{current_line}\n{line}"  # ruff:ignore[redefined-loop-name]
+                # ruff:ignore[redefined-for-or-with-target]
+                line = f"{current_line}\n{line}"
             new_lines.append(line)
             current_line = []
         else:
             if current_line:
-                line = line.lstrip()  # ruff:ignore[redefined-loop-name]
+                # ruff:ignore[redefined-for-or-with-target]
+                line = line.lstrip()
             current_line.append(line)
 
     return new_lines

@@ -1,3 +1,4 @@
+# ruff: file-ignore[non-camel-case-class-name]
 """Custom Exceptions and Errors for gaps"""
 
 import logging
@@ -5,7 +6,7 @@ import logging
 logger = logging.getLogger("gaps")
 
 
-class gapsError(Exception):  # ruff:ignore[invalid-class-name]
+class gapsError(Exception):
     """Generic gaps Error"""
 
     def __init__(self, *args, **kwargs):
@@ -15,41 +16,41 @@ class gapsError(Exception):  # ruff:ignore[invalid-class-name]
             logger.error(str(args[0]), stacklevel=2)
 
 
-class gapsConfigError(gapsError):  # ruff:ignore[invalid-class-name]
+class gapsConfigError(gapsError):
     """gaps ConfigError"""
 
 
-class gapsExecutionError(gapsError):  # ruff:ignore[invalid-class-name]
+class gapsExecutionError(gapsError):
     """gaps ExecutionError"""
 
 
-class gapsFileNotFoundError(gapsError, FileNotFoundError):  # ruff:ignore[invalid-class-name]
+class gapsFileNotFoundError(gapsError, FileNotFoundError):
     """gaps FileNotFoundError"""
 
 
-class gapsIndexError(gapsError, IndexError):  # ruff:ignore[invalid-class-name]
+class gapsIndexError(gapsError, IndexError):
     """gaps IndexError"""
 
 
-class gapsIOError(gapsError, IOError):  # ruff:ignore[invalid-class-name]
+class gapsIOError(gapsError, IOError):
     """gaps IOError"""
 
 
-class gapsKeyError(gapsError, KeyError):  # ruff:ignore[invalid-class-name]
+class gapsKeyError(gapsError, KeyError):
     """gaps KeyError"""
 
 
-class gapsRuntimeError(gapsError, RuntimeError):  # ruff:ignore[invalid-class-name]
+class gapsRuntimeError(gapsError, RuntimeError):
     """gaps RuntimeError"""
 
 
-class gapsTypeError(gapsError, TypeError):  # ruff:ignore[invalid-class-name]
+class gapsTypeError(gapsError, TypeError):
     """gaps TypeError"""
 
 
-class gapsValueError(gapsError, ValueError):  # ruff:ignore[invalid-class-name]
+class gapsValueError(gapsError, ValueError):
     """gaps ValueError"""
 
 
-class gapsHPCError(gapsError):  # ruff:ignore[invalid-class-name]
+class gapsHPCError(gapsError):
     """gaps HPCError"""

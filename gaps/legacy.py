@@ -232,13 +232,13 @@ class Pipeline(gaps.pipeline.Pipeline):
 
     @property
     @abstractmethod
-    def CMD_BASE(self):  # ruff:ignore[invalid-function-name]
+    def CMD_BASE(self):  # ruff:ignore[non-lowercase-function-name]
         """str: Formattable string of the base pipeline CLI command"""
         raise NotImplementedError
 
     @property
     @abstractmethod
-    def COMMANDS(self):  # ruff:ignore[invalid-function-name]
+    def COMMANDS(self):  # ruff:ignore[non-lowercase-function-name]
         """list: List of pipeline command names (as str)"""
         raise NotImplementedError
 
@@ -342,13 +342,14 @@ class BatchJob(gaps.batch.BatchJob):
 
     @property
     @abstractmethod
-    def PIPELINE_CLASS(self):  # ruff:ignore[invalid-function-name]
+    def PIPELINE_CLASS(self):  # ruff:ignore[non-lowercase-function-name]
         """str: Formattable string of the base pipeline CLI command"""
         raise NotImplementedError
 
     @property
     @abstractmethod
-    def PIPELINE_BACKGROUND_METHOD(self):  # ruff:ignore[invalid-function-name]
+    # ruff:ignore[non-lowercase-function-name]
+    def PIPELINE_BACKGROUND_METHOD(self):
         """str: Formattable string of the base pipeline CLI command"""
         raise NotImplementedError
 
@@ -393,7 +394,8 @@ class BatchJob(gaps.batch.BatchJob):
                 self.PIPELINE_CLASS.cancel_all(pipeline_config.as_posix())
 
     @classmethod
-    def cancel_all(cls, config, verbose=False):  # ruff:ignore[unused-class-method-argument]
+    # ruff:ignore[unused-class-method-parameter]
+    def cancel_all(cls, config, verbose=False):
         """Cancel all reV pipeline modules for all batch jobs
 
         Parameters
@@ -407,7 +409,8 @@ class BatchJob(gaps.batch.BatchJob):
         cls(config)._cancel_all()  # ruff:ignore[private-member-access]
 
     @classmethod
-    def delete_all(cls, config, verbose=False):  # ruff:ignore[unused-class-method-argument]
+    # ruff:ignore[unused-class-method-parameter]
+    def delete_all(cls, config, verbose=False):
         """Delete all reV batch sub job folders based on the job summary
         csv in the batch config directory.
 

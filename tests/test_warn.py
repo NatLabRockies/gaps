@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-"""GAPs exception tests."""
+"""GAPs exception tests"""
 
 from pathlib import Path
 from warnings import warn
