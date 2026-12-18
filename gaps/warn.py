@@ -5,7 +5,8 @@ import logging
 logger = logging.getLogger("gaps")
 
 
-class gapsWarning(UserWarning):  # ruff:ignore[invalid-class-name]
+# ruff:ignore[non-camel-case-class-name]
+class gapsWarning(UserWarning):
     """Generic gaps Warning"""
 
     def __init__(self, *args, **kwargs):
@@ -15,13 +16,16 @@ class gapsWarning(UserWarning):  # ruff:ignore[invalid-class-name]
             logger.warning(str(args[0]), stacklevel=2)
 
 
-class gapsCollectionWarning(gapsWarning):  # ruff:ignore[invalid-class-name]
+# ruff:ignore[non-camel-case-class-name]
+class gapsCollectionWarning(gapsWarning):
     """gaps Collection waring"""
 
 
-class gapsHPCWarning(gapsWarning):  # ruff:ignore[invalid-class-name]
+# ruff:ignore[non-camel-case-class-name]
+class gapsHPCWarning(gapsWarning):
     """gaps HPC warning"""
 
 
-class gapsDeprecationWarning(gapsWarning, DeprecationWarning):  # ruff:ignore[invalid-class-name]
+# ruff:ignore[non-camel-case-class-name]
+class gapsDeprecationWarning(gapsWarning, DeprecationWarning):
     """gaps deprecation warning"""

@@ -375,7 +375,7 @@ class CLICommandFromFunction(AbstractBaseCLICommandConfiguration):
         )
 
 
-def CLICommandConfiguration(  # ruff:ignore[invalid-function-name]
+def CLICommandConfiguration(  # ruff:ignore[non-lowercase-function-name]
     name, function, split_keys=None, config_preprocessor=None
 ):  # pragma: no cover
     """Do not use -  deprecated
@@ -740,7 +740,8 @@ class _WrappedCommand(click.Command):
             width=78,
             initial_indent="",
             subsequent_indent="",
-            preserve_paragraphs=False,  # ruff:ignore[unused-function-argument]
+            # ruff:ignore[unused-function-parameter]
+            preserve_paragraphs=False,
         ):
             """Wrap text with gaps-style newline handling"""
             wrapped_text = orig_wrap_test(

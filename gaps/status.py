@@ -1053,7 +1053,7 @@ def _collect_steps_for_df(data, requested_steps):
         except (AttributeError, TypeError):
             continue
         if not status:
-            status = {step: {}}  # ruff:ignore[redefined-loop-name]
+            status = {step: {}}  # ruff:ignore[redefined-for-or-with-target]
         try:
             step_df = pd.DataFrame(status).T
         except ValueError:

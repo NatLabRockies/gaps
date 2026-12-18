@@ -271,7 +271,8 @@ def _check_pipeline(config):
     step_names = set()
     duplicate_names = []
     for pipe_step in pipeline:
-        pipe_step = PipelineStep(pipe_step)  # ruff:ignore[redefined-loop-name]
+        # ruff:ignore[redefined-for-or-with-target]
+        pipe_step = PipelineStep(pipe_step)
 
         if pipe_step.name in step_names:
             duplicate_names.append(pipe_step.name)

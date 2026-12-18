@@ -68,7 +68,7 @@ def _filter_df_for_status(df, status_request):
 
     filter_statuses = set()
     for request in status_request:
-        request = request.lower()  # ruff:ignore[redefined-loop-name]
+        request = request.lower()  # ruff:ignore[redefined-for-or-with-target]
         if request in FAILURE_STRINGS:
             filter_statuses |= {StatusOption.FAILED.value}
         elif request in SUCCESS_STRINGS:
