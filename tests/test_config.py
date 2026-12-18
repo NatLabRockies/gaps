@@ -233,6 +233,29 @@ def test_load_config_json(tmp_path):
     assert result == config_data
 
 
+def test_load_config_json_list(tmp_path):
+    """Resolve paths in a top-level list without interpreting inheritance."""
+    config_file = tmp_path / "list.json"
+    data = [{"inherit_from": "missing.json"}, {"path": "./data.csv"}]
+    ConfigType.JSON.write(config_file, data)
+
+    assert load_config(config_file, resolve_paths=False) == data
+    assert load_config(config_file) == [
+        data[0],
+        {"path": (tmp_path / "data.csv").as_posix()},
+    ]
+
+
+def test_load_config_rejects_list_parent(tmp_path):
+    """A dictionary cannot inherit from a list."""
+    ConfigType.JSON.write(tmp_path / "parent.json", [])
+    child = tmp_path / "child.json"
+    ConfigType.JSON.write(child, {"inherit_from": "parent.json"})
+
+    with pytest.raises(gapsConfigError, match="must be a dictionary"):
+        load_config(child)
+
+
 def test_load_config_json5(tmp_path):
     """Test `load_config` with JSON5 file"""
 
