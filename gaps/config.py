@@ -235,7 +235,7 @@ def load_config(config_filepath, resolve_paths=True, excluded_keys=None):
     config_filepath : path-like
         Path to config file.
     resolve_paths : bool, optional
-        Option to (recursively) resolve file-paths in the dictionary
+        Option to (recursively) resolve file-paths in the config
         w.r.t the config file directory.
         By default, ``True``.
     excluded_keys : collection of str, optional
@@ -244,8 +244,8 @@ def load_config(config_filepath, resolve_paths=True, excluded_keys=None):
 
     Returns
     -------
-    dict
-        Dictionary containing configuration parameters.
+    dict | list
+        Configuration parameters loaded from the file.
 
     Raises
     ------
@@ -256,12 +256,12 @@ def load_config(config_filepath, resolve_paths=True, excluded_keys=None):
 
     Notes
     -----
-    A config may use ``inherit_from`` to name another config file.
-    Parent configs are loaded recursively and dictionaries are
-    deep-merged, with values from the child taking precedence. An exact
-    child value of ``"DELETE"`` removes that key from the inherited
-    result. Parent references and other relative paths are resolved
-    relative to the file where they are defined.
+    Only a top-level dictionary may use ``inherit_from`` to name another
+    dictionary config. Parent configs are loaded recursively and
+    dictionaries are deep-merged, with values from the child taking
+    precedence. An exact child value of ``"DELETE"`` removes that key
+    from the inherited result. Parent references and other relative
+    paths are resolved relative to the file where they are defined.
     """
     return _load_config(
         config_filepath,
@@ -284,17 +284,12 @@ def _load_config(
         msg = f"Circular config inheritance detected: {chain}"
         raise gapsConfigError(msg)
 
-    if "." not in config_filepath.name:
-        msg = (
-            f"Configuration file must have a file-ending. Got: "
-            f"{config_filepath.name}"
-        )
-        raise gapsValueError(msg)
+    _confirm_file_ending(config_filepath)
 
     config_type = ConfigType(config_filepath.name.split(".")[-1])
     config = config_type.load(config_filepath)
-    has_inheritance = _INHERIT_FROM_KEY in config
-    inherit_from = config.pop(_INHERIT_FROM_KEY, None)
+    has_inheritance = isinstance(config, dict) and _INHERIT_FROM_KEY in config
+    inherit_from = config.pop(_INHERIT_FROM_KEY) if has_inheritance else None
 
     if resolve_paths:
         config = resolve_all_paths(
@@ -304,12 +299,7 @@ def _load_config(
     if not has_inheritance:
         return config
 
-    if not isinstance(inherit_from, str) or not inherit_from.strip():
-        msg = (
-            f"Config inheritance key {_INHERIT_FROM_KEY!r} in "
-            f"{config_filepath.as_posix()!r} must be a non-empty string"
-        )
-        raise gapsConfigError(msg)
+    _validate_inherit_from_value(inherit_from, config_filepath)
 
     parent_filepath = Path(inherit_from).expanduser()
     if not parent_filepath.is_absolute():
@@ -321,7 +311,35 @@ def _load_config(
         excluded_keys=excluded_keys,
         inheritance_chain=(*inheritance_chain, config_filepath),
     )
+    _ensure_parent_config_is_dict(parent_config, parent_filepath)
     return _merge_configs(parent_config, config)
+
+
+def _confirm_file_ending(config_filepath):
+    """Confirm that the configuration file has a file-ending"""
+    if "." not in config_filepath.name:
+        msg = (
+            f"Configuration file must have a file-ending. Got: "
+            f"{config_filepath.name}"
+        )
+        raise gapsValueError(msg)
+
+
+def _validate_inherit_from_value(inherit_from, config_filepath):
+    """Validate that the inherit_from value is a non-empty string"""
+    if not isinstance(inherit_from, str) or not inherit_from.strip():
+        msg = (
+            f"Config inheritance key {_INHERIT_FROM_KEY!r} in "
+            f"{config_filepath.as_posix()!r} must be a non-empty string"
+        )
+        raise gapsConfigError(msg)
+
+
+def _ensure_parent_config_is_dict(parent_config, parent_filepath):
+    """Ensure that the parent configuration is a dictionary"""
+    if not isinstance(parent_config, dict):
+        msg = f"Inherited config {parent_filepath} must be a dictionary"
+        raise gapsConfigError(msg)
 
 
 def _merge_configs(parent, child):
