@@ -86,7 +86,10 @@ class HpcJobManager(ABC):
                 job_id = int(job[header.index(cls.COLUMN_HEADERS.ID)])
                 queue_dict[job_id] = dict(zip(header, job, strict=False))
             except ValueError:
-                msg = f"Could not parse {job[header.index(cls.COLUMN_HEADERS.ID)]}"
+                msg = (
+                    "Could not parse "
+                    f"{job[header.index(cls.COLUMN_HEADERS.ID)]}"
+                )
                 logger.debug(msg)
 
         return queue_dict
