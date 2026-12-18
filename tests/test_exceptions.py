@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
-"""GAPs exception tests. """
+"""GAPs exception tests"""
+
 from pathlib import Path
 
 import pytest
@@ -25,14 +25,14 @@ def test_exceptions_log_error(caplog, assert_message_was_logged):
     """Test that a raised exception logs message, if any."""
 
     try:
-        raise gapsError
+        raise gapsError  # ruff:ignore[raise-within-try]
     except gapsError:
         pass
 
     assert not caplog.records
 
     try:
-        raise gapsError(BASIC_ERROR_MESSAGE)
+        raise gapsError(BASIC_ERROR_MESSAGE)  # ruff:ignore[raise-within-try]
     except gapsError:
         pass
 
