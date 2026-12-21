@@ -36,7 +36,7 @@ jobs:
           args: format --check
           src: "./gaps"
       - name: Check Python Code Complexity (Complexipy)
-        uses: rohaquinlop/complexipy-action@63fb17c5ff7b578935d3eb9982c46c3ca856431b # v8.2.0
+        uses: rohaquinlop/complexipy-action@da72864ca17b65629490daaaffd40d56ae103a57 # v9.0.0
         with:
           paths: "./gaps"
           max_complexity_allowed: 10
